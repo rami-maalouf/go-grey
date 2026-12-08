@@ -19,7 +19,7 @@ for (const target of ["chrome", "firefox"]) {
     version: "1.4.5",
     description:
       "Turn any chosen site grayscale, including videos. Start with Instagram, X, and LinkedIn, then add your own sites.",
-    homepage_url: "https://rami-maalouf.github.io/go-grey/",
+    homepage_url: "https://gogray.orbitlabs.studio/",
     permissions: ["storage", "alarms", "scripting", "activeTab"],
     host_permissions: matches,
     optional_host_permissions: ["*://*/*"],

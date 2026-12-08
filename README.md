@@ -2,7 +2,7 @@
 
 Turn the websites you choose grayscale, including their photos and in-page videos. Instagram, X (including twitter.com), and LinkedIn start enabled. Add YouTube or any other regular website from the toolbar. Everything runs locally.
 
-[Website](https://rami-maalouf.github.io/go-grey/) · [Release downloads](https://github.com/rami-maalouf/go-grey/releases) · [Privacy](https://rami-maalouf.github.io/go-grey/privacy.html)
+[Website](https://gogray.orbitlabs.studio/) · [Release downloads](https://github.com/rami-maalouf/go-grey/releases) · [Privacy](https://gogray.orbitlabs.studio/privacy.html)
 
 ## Using Go Gray
 

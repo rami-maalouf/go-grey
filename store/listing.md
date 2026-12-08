@@ -22,9 +22,9 @@ Pause all sites for 2, 5, or 10 minutes. Color returns immediately and grayscale
 | Language and platform | English, desktop |
 | Chrome category | Workflow & Planning |
 | Firefox category | Appearance |
-| Homepage | https://rami-maalouf.github.io/go-grey/ |
+| Homepage | https://gogray.orbitlabs.studio/ |
 | Support | https://github.com/rami-maalouf/go-grey/issues |
-| Privacy policy | https://rami-maalouf.github.io/go-grey/privacy.html |
+| Privacy policy | https://gogray.orbitlabs.studio/privacy.html |
 | Store icon | `src/icons/128.png`, 128 × 128 PNG |
 | Screenshot | `store/screenshot.png`, 1280 × 800 PNG |
 | Chrome small promo tile | `store/promo.png`, 440 × 280 PNG |
