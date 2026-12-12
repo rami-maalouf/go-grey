@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171819">
-  <meta name="description" content="Scroll LinkedIn, X, and Instagram in grayscale, photos and videos included. Add TikTok or any other site from the Go Gray toolbar popup.">
-  <title>Go Gray | Grayscale for your feed</title>
+  <meta name="theme-color" content="#080e24">
+  <meta name="description" content="Turn any website grayscale, including photos and videos. Try Go Gray on a sample feed and choose which sites stay in color.">
+  <title>Go Gray | A quieter internet</title>
   <link rel="canonical" href="https://gogray.orbitlabs.studio/">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
@@ -13,87 +13,123 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap nav">
-    <a class="brand" href="#top"><img src="icon.png" width="38" height="38" alt="">Go Gray</a>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="icon.png" width="56" height="56" alt="">Go Gray</a>
     <nav aria-label="Main navigation">
-      <a href="https://github.com/rami-maalouf/go-grey">GitHub ↗</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/rami-maalouf/go-grey">GitHub <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </nav>
   </header>
   <main id="main">
-    <section class="wrap hero" aria-labelledby="hero-title">
-      <div class="intro">
-        <h1 id="hero-title">Grayscale for<br><strong>your feed.</strong></h1>
-        <p>Protect your dopamine wherever you scroll.</p>
-        <a class="cta" href="#install">Get Go Gray</a>
-        <small>For Chrome, Firefox &amp; Zen</small>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="landscape" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 2/3), (max-width: 415px)" srcset="lake-portrait.webp">
+          <source media="(max-aspect-ratio: 4/3), (max-width: 850px)" srcset="lake-square.webp">
+          <img src="lake.webp" alt="" width="1672" height="941" fetchpriority="high">
+        </picture>
+        <div class="sky"><i class="meteor"></i></div>
       </div>
-      <figure aria-label="Interactive social feed comparison">
-        <div class="viewer">
-          <div class="feed-stage">
-            <div class="feed-heading"><div class="feed-bar" aria-hidden="true"><span class="network-mark">in</span><strong>Home feed</strong><span class="sample">Sample feed</span></div></div>
-            <div id="feed" tabindex="0" role="region" aria-label="Sample professional feed. Scroll to read more posts.">
-              <div class="seam" id="comparison" role="slider" tabindex="0" aria-label="Color portion of the feed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent in color"><span aria-hidden="true"><i></i></span></div>
-              <div class="post-stack">
-                <article class="post">
-                  <header><span class="avatar maya" aria-hidden="true">MC</span><div><b>Maya Chen</b><small>Landscape designer · 38m</small></div></header>
-                  <p>On a site visit, I always walk the path in both directions. You’d miss this patch of light coming the other way.</p>
-                  <img class="feed-photo" src="forest.webp" width="880" height="586" alt="Afternoon light falling across a winding forest path.">
-                  <div class="engagement"><span>32 reactions</span><span>4 comments</span></div>
-                </article>
-                <article class="post">
-                  <header><span class="avatar fieldwork" aria-hidden="true">fw.</span><div><b>Fieldwork Studio</b><small>Independent design studio · 2h</small></div></header>
-                  <p>The posters are back from the printer. See you at Form Week!</p>
-                  <div class="poster" role="img" aria-label="Form Week event poster with blue lettering and concentric rings on a coral background">
-                    <span>Design &amp; print festival</span><strong>FORM<br>WEEK</strong><i></i>
-                  </div>
-                  <div class="engagement"><span>48 reactions</span><span>6 comments</span></div>
-                </article>
-                <article class="post">
-                  <header><span class="avatar city" aria-hidden="true">JR</span><div><b>Jules Reed</b><small>Architect · 3h</small></div></header>
-                  <p>From street level these towers look like three different heights. Look at the reflections and you can see where the glass steps back.</p>
-                  <img class="feed-photo" src="architecture.webp" width="880" height="586" loading="lazy" alt="Glass towers seen from below on an overcast day.">
-                  <div class="engagement"><span>57 reactions</span><span>8 comments</span></div>
-                </article>
-                <article class="post">
-                  <header><span class="avatar editions" aria-hidden="true">N</span><div><b>Northline Editions</b><small>Independent publisher · 4h</small></div></header>
-                  <p>Three inks, one sheet. A first look at the cover proofs for our summer issue.</p>
-                  <div class="print-proof" role="img" aria-label="Cyan, yellow, and pink cover proofs for Northline's summer issue"><i>n.</i><i>n.</i><i>n.</i></div>
-                  <div class="engagement"><span>76 reactions</span><span>12 comments</span></div>
-                </article>
-                <article class="post">
-                  <header><span class="avatar museum" aria-hidden="true">A</span><div><b>Atelier Journal</b><small>Art &amp; culture magazine · 5h</small></div></header>
-                  <p>On the studio wall this week: the blue and ochre of Van Gogh’s <cite>Sunflowers</cite>.</p>
-                  <img class="post-art" src="sunflowers.webp" width="1280" height="904" alt="Two golden sunflowers against a blue background.">
-                  <div class="engagement"><span>92 reactions</span><span>8 comments</span></div>
-                </article>
-              </div>
-            </div>
-
-          </div>
-          <div class="legend"><span><i class="color-dot"></i>Full color</span><span><i class="gray-dot"></i>Go Gray</span></div>
+      <div class="intro">
+        <h1 id="hero-title">A <em>quieter</em> <span>internet.</span></h1>
+        <p>Turn any website grayscale, including photos and videos.</p>
+        <a class="cta" href="#install">Get Go Gray <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </div>
+      <div class="comparison">
+        <input type="range" min="0" max="100" step="any" value="50" id="comparison" aria-label="Percentage of the landscape in color">
+        <div class="divider" aria-hidden="true"></div>
+        <div class="handle" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30"><path d="m10 10-5 5 5 5m10-10 5 5-5 5"/></svg>
         </div>
-        <figcaption>Scroll through the posts. Drag the handle to compare.</figcaption>
+      </div>
+      <div class="legend">
+        <button type="button" data-split="100"><span class="spectrum"></span>Full color</button>
+        <span class="hint">Drag to compare</span>
+        <button type="button" data-split="0"><span class="spectrum"></span>Grayscale</button>
+      </div>
+    </section>
+    <section class="wrap controls" id="how" aria-labelledby="controls-title">
+      <div>
+        <h2 id="controls-title">How it <em>works.</em></h2>
+        <div class="feature-list">
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+            <h3>Choose your sites</h3>
+            <p>Instagram, X, and LinkedIn start in gray. Add any other site from the Go Gray popup.</p>
+          </div>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 9h18M11 4v5"/></svg>
+            <h3>Change just one tab</h3>
+            <p>Bring color back for a photo or video without changing your other tabs.</p>
+          </div>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <h3>Take a color break</h3>
+            <p>Pause for 2, 5, or 10 minutes. Grayscale returns automatically.</p>
+          </div>
+        </div>
+      </div>
+      <figure>
+        <div class="viewer">
+          <div class="feed-bar">
+            <strong>Sample feed</strong>
+            <label>Go Gray <input type="checkbox" role="switch" checked aria-controls="feed"></label>
+          </div>
+          <div id="feed" tabindex="0" role="region" aria-label="Sample feed. Scroll to read more posts.">
+            <div class="post-stack">
+              <article class="post">
+                <header><span class="avatar maya" aria-hidden="true">MC</span><div><b>Maya Chen</b><small>Landscape designer · 38m</small></div></header>
+                <p>On a site visit, I always walk the path in both directions. You’d miss this patch of light coming the other way.</p>
+                <img class="feed-photo" src="forest.webp" width="880" height="586" loading="lazy" alt="Afternoon light falling across a winding forest path.">
+                <div class="engagement"><span>32 reactions</span><span>4 comments</span></div>
+              </article>
+              <article class="post">
+                <header><span class="avatar fieldwork" aria-hidden="true">fw.</span><div><b>Fieldwork Studio</b><small>Independent design studio · 2h</small></div></header>
+                <p>The posters are back from the printer. See you at Form Week!</p>
+                <div class="poster" role="img" aria-label="Form Week event poster with blue lettering and concentric rings on a coral background">
+                  <span>Design &amp; print festival</span><strong>FORM<br>WEEK</strong><i></i>
+                </div>
+                <div class="engagement"><span>48 reactions</span><span>6 comments</span></div>
+              </article>
+              <article class="post">
+                <header><span class="avatar city" aria-hidden="true">JR</span><div><b>Jules Reed</b><small>Architect · 3h</small></div></header>
+                <p>From street level these towers look like three different heights. Look at the reflections and you can see where the glass steps back.</p>
+                <img class="feed-photo" src="architecture.webp" width="880" height="586" loading="lazy" alt="Glass towers seen from below on an overcast day.">
+                <div class="engagement"><span>57 reactions</span><span>8 comments</span></div>
+              </article>
+              <article class="post">
+                <header><span class="avatar editions" aria-hidden="true">N</span><div><b>Northline Editions</b><small>Independent publisher · 4h</small></div></header>
+                <p>Three inks, one sheet. A first look at the cover proofs for our summer issue.</p>
+                <div class="print-proof" role="img" aria-label="Cyan, yellow, and pink cover proofs for Northline's summer issue"><i>n.</i><i>n.</i><i>n.</i></div>
+                <div class="engagement"><span>76 reactions</span><span>12 comments</span></div>
+              </article>
+              <article class="post">
+                <header><span class="avatar museum" aria-hidden="true">A</span><div><b>Atelier Journal</b><small>Art &amp; culture magazine · 5h</small></div></header>
+                <p>On the studio wall this week: the blue and ochre of Van Gogh’s <cite>Sunflowers</cite>.</p>
+                <img class="post-art" src="sunflowers.webp" width="1280" height="904" loading="lazy" alt="Two golden sunflowers against a blue background.">
+                <div class="engagement"><span>92 reactions</span><span>8 comments</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <figcaption>Flip the switch and scroll through the posts.</figcaption>
       </figure>
     </section>
-    <div class="paper">
-      <section class="wrap controls" aria-labelledby="controls-title">
-        <h2 id="controls-title">How it works</h2>
-        <div class="feature-list">
-          <div><h3>By website</h3><p>LinkedIn, X, and Instagram start in gray. Add TikTok, YouTube, or any other website from the popup in one click.</p></div>
-          <div><h3>By tab</h3><p>Keep one tab in full color while the rest follow your site settings. Or make a single tab gray.</p></div>
-          <div><h3>By the minute</h3><p>Pause grayscale everywhere for 2, 5, or 10 minutes. It comes back on its own.</p></div>
-        </div>
-      </section>
-      <section class="wrap install" id="install" aria-labelledby="install-title">
-        <div><h2 id="install-title">Install Go Gray</h2><p>Download a desktop build from GitHub and follow the steps for your browser.</p></div>
-        <div class="download">
-          <a class="cta" href="https://github.com/rami-maalouf/go-grey/releases">Download builds <span aria-hidden="true">↗</span></a>
-          <details><summary>Chrome installation</summary><p>Unzip the Chrome download. Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, then choose <strong>Load unpacked</strong> and select the unzipped folder.</p></details>
-          <details><summary>Firefox &amp; Zen installation</summary><p>Unzip the Firefox download. Open <code>about:debugging#/runtime/this-firefox</code>, choose <strong>Load Temporary Add-on</strong>, and select <code>manifest.json</code> in the folder. This build stays installed until you restart your browser.</p></details>
-        </div>
-      </section>
-    </div>
+    <section class="wrap install" id="install" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">Get <em>Go Gray.</em></h2>
+        <p>Choose your desktop browser below for installation instructions. Go Gray runs locally and collects no personal data.</p>
+      </div>
+      <div class="download">
+        <a class="cta" href="https://github.com/rami-maalouf/go-grey/releases">Download builds <span aria-hidden="true">↗</span></a>
+        <details><summary>Chrome installation</summary><p>Unzip the Chrome download. Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, then choose <strong>Load unpacked</strong> and select the unzipped folder.</p></details>
+        <details><summary>Firefox &amp; Zen installation</summary><p>Unzip the Firefox download. Open <code>about:debugging#/runtime/this-firefox</code>, choose <strong>Load Temporary Add-on</strong>, and select <code>manifest.json</code> in the folder. This build stays installed until you restart your browser.</p></details>
+      </div>
+    </section>
   </main>
-  <footer class="wrap"><a href="https://orbitlabs.studio/">An Orbit Labs project <span aria-hidden="true">↗</span></a><div><a href="privacy.html">Privacy</a><a href="https://github.com/rami-maalouf/go-grey">GitHub <span aria-hidden="true">↗</span></a></div></footer>
+  <footer class="wrap">
+    <a href="https://orbitlabs.studio/">An Orbit Labs project <span aria-hidden="true">↗</span></a>
+    <div><a href="privacy.html">Privacy</a><a href="https://github.com/rami-maalouf/go-grey">GitHub <span aria-hidden="true">↗</span></a></div>
+  </footer>
 </body>
 </html>

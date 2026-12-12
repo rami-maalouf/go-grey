@@ -1,72 +1,76 @@
+const hero = document.querySelector(".hero");
 const slider = document.querySelector("#comparison");
-const stage = slider.closest(".feed-stage");
-// both copies share one grid cell and one native scroll position.
-for (const layer of stage.querySelectorAll(".feed-bar, .post-stack")) {
-  const gray = layer.cloneNode(true);
-  gray.classList.add("gray-copy");
-  gray.setAttribute("aria-hidden", "true");
-  gray.inert = true;
-  layer.after(gray);
+const landscape = document.querySelector(".landscape");
+const picture = landscape.querySelector("picture");
+const gray = picture.cloneNode(true);
+gray.className = "monochrome";
+picture.after(gray);
+
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+let sweep;
+let lastSpark = 0;
+
+// tiny points of light linger just behind the moving edge.
+function sparkle() {
+  const now = performance.now();
+  if (!motion.matches || now - lastSpark < 35) return;
+  lastSpark = now;
+  const spark = document.createElement("i");
+  spark.className = "spark";
+  spark.style.left = slider.value + "%";
+  spark.style.top = 58 + Math.random() * 31 + "%";
+  landscape.append(spark);
+  const animation = spark.animate(
+    [
+      { opacity: 0, transform: "scale(0)" },
+      { opacity: 1, transform: "translateY(-5px)", offset: 0.2 },
+      { opacity: 0, transform: "translateY(-35px) scale(0)" },
+    ],
+    { duration: 650 + Math.random() * 450 },
+  );
+  animation.onfinish = () => spark.remove();
 }
-let split = 50;
 
-function setSplit(value) {
-  split = Math.round(Math.max(0, Math.min(100, value)));
-  stage.style.setProperty("--split", split + "%");
-  slider.setAttribute("aria-valuenow", split);
-  slider.setAttribute("aria-valuetext", split + " percent in color");
+function paint() {
+  const split = Math.round(slider.valueAsNumber);
+  hero.style.setProperty("--split", slider.value + "%");
+  slider.setAttribute(
+    "aria-valuetext",
+    split + "% color, " + (100 - split) + "% grayscale",
+  );
 }
 
-slider.addEventListener("pointerdown", (event) => {
-  if (!event.isPrimary || event.button !== 0) return;
-  slider.setPointerCapture(event.pointerId);
-  slider.focus({ preventScroll: true });
-});
-slider.addEventListener("pointermove", (event) => {
-  if (!slider.hasPointerCapture(event.pointerId)) return;
-  const bounds = stage.getBoundingClientRect();
-  setSplit(100 * (event.clientX - bounds.left) / bounds.width);
-});
-slider.addEventListener("keydown", (event) => {
-  const values = {
-    ArrowLeft: split - 1, ArrowDown: split - 1,
-    ArrowRight: split + 1, ArrowUp: split + 1,
-    PageDown: split - 10, PageUp: split + 10, Home: 0, End: 100,
-  };
-  if (!(event.key in values)) return;
-  event.preventDefault();
-  setSplit(values[event.key]);
-});
+function stopSweep() {
+  cancelAnimationFrame(sweep);
+}
 
-// demonstrate the divider once when the feed first comes into view.
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
-if (!motion.matches) {
-  let hint;
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.5) return;
-    observer.disconnect();
-    hint = stage.animate(
-      [50, 65, 42, 50].map(value => ({
-        "--split": value + "%",
-        easing: "ease-in-out",
-      })),
-      { duration: 1450, delay: 280 },
-    );
-  }, { threshold: 0.5 });
+slider.addEventListener("pointerdown", stopSweep);
+slider.addEventListener("input", () => {
+  stopSweep();
+  paint();
+  sparkle();
+});
+motion.addEventListener("change", stopSweep);
+paint();
 
-  function takeControl() {
-    observer.disconnect();
-    if (hint && hint.playState !== "finished") {
-      const position = parseFloat(getComputedStyle(stage).getPropertyValue("--split"));
-      hint.cancel();
-      setSplit(position);
+// a second press on either endpoint brings the comparison back.
+for (const button of hero.querySelectorAll("[data-split]")) {
+  button.addEventListener("click", () => {
+    stopSweep();
+    const start = slider.valueAsNumber;
+    const target = Number(button.dataset.split);
+    const end = start === target ? 50 : target;
+    const time = performance.now();
+    function frame(now) {
+      const progress = motion.matches
+        ? Math.max(0, Math.min(1, (now - time) / 650))
+        : 1;
+      const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+      slider.valueAsNumber = start + (end - start) * eased;
+      paint();
+      sparkle();
+      if (progress < 1) sweep = requestAnimationFrame(frame);
     }
-    hint = null;
-  }
-
-  for (const event of ["pointerdown", "focusin", "wheel", "keydown"]) {
-    stage.addEventListener(event, takeControl, { capture: true, passive: true, once: true });
-  }
-  motion.addEventListener("change", takeControl, { once: true });
-  observer.observe(stage);
+    frame(time);
+  });
 }
