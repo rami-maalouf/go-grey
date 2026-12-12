@@ -2,6 +2,30 @@
   const api = globalThis.browser ?? chrome;
   if (globalThis.stillfeedLoaded) return;
   globalThis.stillfeedLoaded = true;
+  // on mac, gecko can deliver option-shift-s as an accented letter instead of a command.
+  if (api.runtime.getBrowserInfo && navigator.platform.startsWith("Mac")) {
+    window.addEventListener("keydown", (event) => {
+      if (
+        event.code !== "KeyS" ||
+        !event.altKey ||
+        !event.shiftKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.key.toLowerCase() === "s" ||
+        !event.isTrusted ||
+        event.repeat ||
+        event.isComposing
+      )
+        return;
+      const target = event.composedPath()[0];
+      if (
+        target.isContentEditable ||
+        target.closest?.("input, textarea, select, [role=textbox]")
+      )
+        return;
+      api.runtime.sendMessage({ type: "optionShortcut" }).catch(() => {});
+    });
+  }
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(
     ":root, :fullscreen, :modal, :popover-open { filter: grayscale(1) !important; }",

@@ -4,6 +4,8 @@ const sites = [
   { name: "LinkedIn", domains: ["linkedin.com"] },
 ];
 
+const tabKey = (id) => "tab-" + id;
+
 function hostnameOf(url) {
   try {
     const parsed = new URL(url);

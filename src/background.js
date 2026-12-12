@@ -2,7 +2,7 @@ if (typeof importScripts === "function") importScripts("sites.js");
 
 const api = globalThis.browser ?? chrome;
 const alarm = "resume";
-const tabKey = (id) => "tab-" + id;
+const toggleCommand = "toggle-tab-grayscale";
 let queue = Promise.resolve();
 
 function ordered(work) {
@@ -50,10 +50,12 @@ async function refresh(custom, clearUnlisted = false) {
 
 function updateIcon(tabId, gray) {
   const dir = gray ? "icons/gray/" : "icons/";
-  return api.action.setIcon({
-    tabId,
-    path: { 16: dir + "16.png", 32: dir + "32.png", 48: dir + "48.png" },
-  }).catch(() => {});
+  return api.action
+    .setIcon({
+      tabId,
+      path: { 16: dir + "16.png", 32: dir + "32.png", 48: dir + "48.png" },
+    })
+    .catch(() => {});
 }
 
 async function paintTab(tab, custom) {
@@ -80,11 +82,50 @@ function attach(tabId) {
   });
 }
 
+async function setTabMode(tab, custom, scope, mode) {
+  try {
+    await attach(tab.id);
+  } catch {
+    return false;
+  }
+  const key = tabKey(tab.id);
+  if (mode === "auto") await api.storage.session.remove(key);
+  else await api.storage.session.set({ [key]: { site: scope, mode } });
+  await paintTab(tab, custom);
+  return true;
+}
+
+async function toggleTab(tab, custom) {
+  const current = await state(tab.id, tab.url, custom);
+  if (!current.scope || current.until) return;
+  const mode = current.gray ? "color" : "gray";
+  await setTabMode(tab, custom, current.scope, mode);
+}
+
+api.commands.onCommand.addListener((command, tab) => {
+  if (command !== toggleCommand || tab?.id == null) return;
+  ordered(async () => {
+    const { custom = [] } = await api.storage.local.get("custom");
+    await toggleTab(tab, custom);
+  });
+});
+
 async function handle(msg, sender) {
   const { custom = [] } = await api.storage.local.get("custom");
+  if (
+    msg.type === "optionShortcut" &&
+    sender.frameId === 0 &&
+    sender.tab?.active
+  ) {
+    const commands = await api.commands.getAll();
+    const toggle = commands.find((command) => command.name === toggleCommand);
+    if (toggle?.shortcut === "Alt+Shift+S") await toggleTab(sender.tab, custom);
+    return;
+  }
   if (msg.type === "load") {
     const { gray } = await state(sender.tab?.id, sender.url, custom);
-    if (sender.tab && sender.frameId === 0) await updateIcon(sender.tab.id, gray);
+    if (sender.tab && sender.frameId === 0)
+      await updateIcon(sender.tab.id, gray);
     return { gray };
   }
   if (sender.url?.split("?")[0] === api.runtime.getURL("manage.html")) {
@@ -132,18 +173,8 @@ async function handle(msg, sender) {
         !["auto", "gray", "color"].includes(msg.mode)
       )
         return popupState();
-      const key = tabKey(tab.id);
-      try {
-        await attach(tab.id);
-      } catch {
+      if (!(await setTabMode(tab, custom, msg.scope, msg.mode)))
         return { error: "Your browser blocked access to this page." };
-      }
-      if (msg.mode === "auto") await api.storage.session.remove(key);
-      else
-        await api.storage.session.set({
-          [key]: { site: msg.scope, mode: msg.mode },
-        });
-      await paintTab(tab, custom);
       return popupState();
     }
     case "pause": {

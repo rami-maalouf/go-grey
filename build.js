@@ -16,13 +16,19 @@ for (const target of ["chrome", "firefox"]) {
   const manifest = {
     manifest_version: 3,
     name: "Go Gray",
-    version: "1.4.5",
+    version: "1.4.6",
     description:
       "Turn any chosen site grayscale, including videos. Start with Instagram, X, and LinkedIn, then add your own sites.",
     homepage_url: "https://gogray.orbitlabs.studio/",
     permissions: ["storage", "alarms", "scripting", "activeTab"],
     host_permissions: matches,
     optional_host_permissions: ["*://*/*"],
+    commands: {
+      "toggle-tab-grayscale": {
+        suggested_key: { default: "Alt+Shift+S" },
+        description: "Toggle grayscale for the current tab",
+      },
+    },
     options_ui: { page: "manage.html", open_in_tab: true },
     icons,
     action: {

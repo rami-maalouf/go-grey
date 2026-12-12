@@ -37,7 +37,7 @@ Pause all sites for 2, 5, or 10 minutes. Color returns immediately and grayscale
 | --- | --- |
 | storage | Save enabled sites, custom domains, and pause deadlines on-device. Keep per-tab choices in session storage. |
 | alarms | Restore the user's settings when a timed pause expires, including when the background worker had been idle. |
-| activeTab | Identify the current site when the user opens the popup and allow an explicit tab-only change on an unlisted site. |
+| activeTab | Identify the current site when the user opens the popup or presses the shortcut and allow a tab-only change on an unlisted site. |
 | scripting | Register the local filter script on newly approved domains and apply it immediately in open tabs. |
 | Required host access | Apply the filter on Instagram, LinkedIn, X, and the former Twitter domain, including their subdomains. |
 | Optional host access | Request the individual domain the user adds. Its HTTP and HTTPS pages and subdomains can then use the filter. |
@@ -47,7 +47,7 @@ The package contains all executable code. It requests no remote code and collect
 ## Reviewer steps
 
 1. Open Instagram, X, or LinkedIn in two tabs. Reload a site if it was already open during installation. Its photos and in-page videos should render in grayscale.
-2. Switch off **Grayscale this tab** in one tab. Verify that colors return there and the second tab stays gray. Choose **Use site default** to reset the tab.
+2. Press **Option+Shift+S** on Mac or **Alt+Shift+S** on Windows and Linux. Verify that colors return in the active tab, the second tab stays gray, and **Grayscale this tab** is off in the popup. Choose **Use site default** to reset the tab.
 3. Open a video on YouTube. From the popup, select **Add youtube.com** and grant the requested domain access. Compare the video in color and grayscale using the tab switch. **Manage sites** lets you remove the domain.
 4. Select **2 min** under **Pause all sites**. Color returns in both tabs. Leave them open and check that grayscale resumes when the timer expires. A second pause can be ended early with **Resume grayscale**.
 

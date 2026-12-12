@@ -85,7 +85,12 @@ el("addSite").onclick = async () => {
   }
 };
 api.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes.custom && tabId != null) send("read");
+  if (tabId == null) return;
+  if (
+    (area === "local" && changes.custom) ||
+    (area === "session" && changes[tabKey(tabId)])
+  )
+    send("read");
 });
 el("manage").onclick = () => {
   const domain = current?.site
