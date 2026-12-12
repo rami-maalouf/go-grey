@@ -16,7 +16,7 @@ for (const target of ["chrome", "firefox"]) {
   const manifest = {
     manifest_version: 3,
     name: "Go Gray",
-    version: "1.4.6",
+    version: "1.4.7",
     description:
       "Turn any chosen site grayscale, including videos. Start with Instagram, X, and LinkedIn, then add your own sites.",
     homepage_url: "https://gogray.orbitlabs.studio/",
@@ -28,6 +28,17 @@ for (const target of ["chrome", "firefox"]) {
         suggested_key: { default: "Alt+Shift+S" },
         description: "Toggle grayscale for the current tab",
       },
+      "add-current-site": {
+        suggested_key: { default: "Alt+Shift+W" },
+        description: "Add the current website to grayscale sites",
+      },
+      // some mac keyboard layouts send punctuation instead of the option shortcut in gecko.
+      ...(target === "firefox" && {
+        "add-current-site-mac": {
+          suggested_key: { mac: "MacCtrl+Shift+W" },
+          description: "Add the current website (alternate Mac shortcut)",
+        },
+      }),
     },
     options_ui: { page: "manage.html", open_in_tab: true },
     icons,

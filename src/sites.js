@@ -15,6 +15,16 @@ function hostnameOf(url) {
   return "";
 }
 
+function domainFor(hostname) {
+  if (hostname.includes("*") || hostname.includes("..")) return "";
+  return hostname.replace(/^www\./, "");
+}
+
+function managePath(domain) {
+  if (!domain) return "manage.html";
+  return "manage.html?domain=" + encodeURIComponent(domain);
+}
+
 function siteFor(url, custom = []) {
   const host = hostnameOf(url);
   const matches = (domain) => host === domain || host.endsWith("." + domain);

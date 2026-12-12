@@ -8,7 +8,7 @@ Turn chosen websites grayscale, including videos. Keep one tab in color or pause
 
 Go Gray turns Instagram, X, and LinkedIn grayscale when you visit them. Photos, posts, and videos playing on the page all lose their color together.
 
-To add YouTube, Reddit, or another website, open Go Gray and click Add next to the domain name. You can also type an address in Manage sites. A site setting covers its subdomains and takes effect across open tabs.
+To add YouTube, Reddit, or another website, press Option+Shift+W on Mac or Alt+Shift+W on Windows and Linux. You can also click Add next to the domain name in Go Gray or type an address in Manage sites. A site setting covers its subdomains and takes effect across open tabs.
 
 Need color to edit a photo or read a chart? Switch off Grayscale this tab. Other tabs keep their own settings. The same switch can turn a single tab gray on a site you usually keep in color. Choose Use site default to reset the tab.
 
@@ -37,7 +37,7 @@ Pause all sites for 2, 5, or 10 minutes. Color returns immediately and grayscale
 | --- | --- |
 | storage | Save enabled sites, custom domains, and pause deadlines on-device. Keep per-tab choices in session storage. |
 | alarms | Restore the user's settings when a timed pause expires, including when the background worker had been idle. |
-| activeTab | Identify the current site when the user opens the popup or presses the shortcut and allow a tab-only change on an unlisted site. |
+| activeTab | Identify the current site when the user opens the popup or presses either shortcut and allow a tab-only change on an unlisted site. |
 | scripting | Register the local filter script on newly approved domains and apply it immediately in open tabs. |
 | Required host access | Apply the filter on Instagram, LinkedIn, X, and the former Twitter domain, including their subdomains. |
 | Optional host access | Request the individual domain the user adds. Its HTTP and HTTPS pages and subdomains can then use the filter. |
@@ -48,7 +48,7 @@ The package contains all executable code. It requests no remote code and collect
 
 1. Open Instagram, X, or LinkedIn in two tabs. Reload a site if it was already open during installation. Its photos and in-page videos should render in grayscale.
 2. Press **Option+Shift+S** on Mac or **Alt+Shift+S** on Windows and Linux. Verify that colors return in the active tab, the second tab stays gray, and **Grayscale this tab** is off in the popup. Choose **Use site default** to reset the tab.
-3. Open a video on YouTube. From the popup, select **Add youtube.com** and grant the requested domain access. Compare the video in color and grayscale using the tab switch. **Manage sites** lets you remove the domain.
+3. Open a video on YouTube. Press **Option+Shift+W** on Mac or **Alt+Shift+W** on Windows and Linux. In Firefox on Mac, **Control+Shift+W** also works. If a prefilled form opens, select **Add site**. Grant access to youtube.com and verify the video turns gray. Press the shortcut again and check that the site appears only once in the popup. **Manage sites** lets you remove the domain.
 4. Select **2 min** under **Pause all sites**. Color returns in both tabs. Leave them open and check that grayscale resumes when the timer expires. A second pause can be ended early with **Resume grayscale**.
 
 ## Upload

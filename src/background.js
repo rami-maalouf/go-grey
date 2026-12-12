@@ -49,6 +49,8 @@ async function refresh(custom, clearUnlisted = false) {
 }
 
 function updateIcon(tabId, gray) {
+  // gecko can report a placeholder tab while a window is opening.
+  if (tabId < 0) return;
   const dir = gray ? "icons/gray/" : "icons/";
   return api.action
     .setIcon({
@@ -102,8 +104,33 @@ async function toggleTab(tab, custom) {
   await setTabMode(tab, custom, current.scope, mode);
 }
 
+async function addCurrentSite(url) {
+  const domain = domainFor(hostnameOf(url));
+  if (!domain || siteFor(url)) return;
+
+  // request access before any other await so the shortcut counts as a user gesture.
+  let allowed;
+  try {
+    allowed = await api.permissions.request({ origins: [originFor(domain)] });
+  } catch {
+    // browsers that require a click can still prompt from the add site form.
+    await api.tabs.create({ url: api.runtime.getURL(managePath(domain)) });
+    return;
+  }
+  if (!allowed) return;
+
+  // keep the queue free during the prompt and recheck the list after approval.
+  ordered(async () => {
+    const { custom = [] } = await api.storage.local.get("custom");
+    if (!siteFor(url, custom)) await manage({ type: "add", domain }, custom);
+  });
+}
+
 api.commands.onCommand.addListener((command, tab) => {
-  if (command !== toggleCommand || tab?.id == null) return;
+  if (tab?.id == null) return;
+  if (command === "add-current-site" || command === "add-current-site-mac")
+    return addCurrentSite(tab.url);
+  if (command !== toggleCommand) return;
   ordered(async () => {
     const { custom = [] } = await api.storage.local.get("custom");
     await toggleTab(tab, custom);
@@ -143,7 +170,7 @@ async function handle(msg, sender) {
     case "read":
       return popupState();
     case "prepareAdd": {
-      const domain = hostnameOf(tab.url).replace(/^www\./, "");
+      const domain = domainFor(hostnameOf(tab.url));
       if (!domain || site || domain !== msg.domain) return popupState();
       // permission prompts can dismiss the toolbar popup before it can respond.
       await api.storage.session.set({ ["add-" + domain]: Date.now() });

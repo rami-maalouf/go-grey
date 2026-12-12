@@ -57,7 +57,7 @@ function updateSites(custom) {
   }
 }
 el("addSite").onclick = async () => {
-  const domain = current.hostname.replace(/^www\./, "");
+  const domain = domainFor(current.hostname);
   el("addSite").disabled = true;
   try {
     // start both calls during the click so the browser receives the user gesture.
@@ -93,14 +93,8 @@ api.storage.onChanged.addListener((changes, area) => {
     send("read");
 });
 el("manage").onclick = () => {
-  const domain = current?.site
-    ? ""
-    : current?.hostname?.replace(/^www\./, "") || "";
-  api.tabs.create({
-    url:
-      api.runtime.getURL("manage.html") +
-      (domain ? "?domain=" + encodeURIComponent(domain) : ""),
-  });
+  const domain = current?.site ? "" : domainFor(current?.hostname ?? "");
+  api.tabs.create({ url: api.runtime.getURL(managePath(domain)) });
 };
 for (const minutes of [2, 5, 10])
   button("times", minutes + " min", () => send("pause", { minutes }));
@@ -117,8 +111,9 @@ function render() {
   el("tabNotice").textContent = !current.scope
     ? "Open a website to change its colors."
     : "Grayscale is paused.";
-  el("addSite").hidden = !current.hostname || Boolean(site);
-  el("addSite").textContent = "Add " + current.hostname.replace(/^www\./, "");
+  const domain = domainFor(current.hostname);
+  el("addSite").hidden = !domain || Boolean(site);
+  el("addSite").textContent = "Add " + domain;
   updateSites(current.custom);
   switches.forEach((input, name) => {
     input.checked = enabled[name] !== false;

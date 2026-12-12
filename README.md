@@ -6,13 +6,15 @@ Turn the websites you choose grayscale, including their photos and in-page video
 
 ## Using Go Gray
 
-Open the toolbar popup and click **Add [domain]** to add the website you're visiting. Grant site access if the browser asks. **Manage sites** lets you type a different address or remove an added site. Domains include their subdomains. With the site list in the popup, you can change a site's default across open tabs.
+Press **Option+Shift+W** on Mac or **Alt+Shift+W** on Windows and Linux to add the website you're visiting. This works like **Add [domain]** in the toolbar popup. Grant access if prompted. The site and its subdomains turn gray across open tabs and future visits. Pressing the shortcut again leaves the saved settings alone.
+
+Use the site list in the popup to change a site's default across open tabs. **Manage sites** lets you type a different address or remove an added site.
 
 Press **Option+Shift+S** on Mac or **Alt+Shift+S** on Windows and Linux to toggle **Grayscale this tab** without opening the popup. Other tabs and the site's saved default stay unchanged. Choose **Use site default** in the popup to clear the override.
 
-On Mac, Zen or Firefox may treat **Option+Shift+S** as an accented character. Go Gray handles that keypress outside text fields on pages it can already access. For a new site, use the popup switch once or choose another shortcut in **Manage Extension Shortcuts** under `about:addons`. In Chrome, change the shortcut at `chrome://extensions/shortcuts`.
+On Mac, if Zen or Firefox types punctuation for **Option+Shift+W**, use **Control+Shift+W**. If **Manage sites** opens with the domain filled in, choose **Add site** to finish. For **Option+Shift+S**, Go Gray also recognizes the accented character outside text fields on pages it can already access. On a new site, you can use the popup switch once. Change shortcuts in **Manage Extension Shortcuts** under `about:addons` or at `chrome://extensions/shortcuts` in Chrome.
 
-**Pause all sites** restores color everywhere for 2, 5, or 10 minutes. The shortcut is inactive during a pause. Choose **Resume grayscale** to end a pause early.
+**Pause all sites** restores color everywhere for 2, 5, or 10 minutes. During a pause, the tab toggle is inactive. You can still add a site, and it turns gray when the pause ends. Choose **Resume grayscale** to end a pause early.
 
 The browser applies a CSS filter to the document, including in-page video and fullscreen content. There is no frame-by-frame processing, DOM scanning, or polling. Separate picture-in-picture windows, external players, and browser-protected pages are outside the page filter.
 
@@ -29,4 +31,4 @@ For a release ZIP, extract it first and use the extracted folder in place of the
 
 ## Store submission
 
-The build produces `dist/go-gray-chrome-1.4.6.zip` and `dist/go-gray-firefox-1.4.6.zip`. Both have their browser-specific `manifest.json` at the archive root. The submission kit includes listing copy, URLs, permission explanations, review steps, and image filenames. [Store submission kit](store/listing.md)
+The build produces `dist/go-gray-chrome-1.4.7.zip` and `dist/go-gray-firefox-1.4.7.zip`. Both have their browser-specific `manifest.json` at the archive root. The submission kit includes listing copy, URLs, permission explanations, review steps, and image filenames. [Store submission kit](store/listing.md)
